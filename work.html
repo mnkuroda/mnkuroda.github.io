@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UI showcase — CMT, WRTool, and CMS interface work by Michael Kuroda.">
+  <title>UI Work — Michael Kuroda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/showcase.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-logo" href="index.html">mk</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="work.html" aria-current="page">UI Work</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="work-hero container">
+      <p class="hero-eyebrow">UI Showcase</p>
+      <h1>Interactive recreations &amp; screenshots</h1>
+      <p class="hero-lead">
+        Patterns from production Blazor apps — card navigation, data tables, status workflows,
+        and role-based dashboards. Drop screenshots into <code>assets/images/</code> to replace placeholders.
+      </p>
+    </section>
+
+    <!-- CMT -->
+    <section class="showcase-section container" id="cmt">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-tag">CMT · MudBlazor</span>
+          <h2>Course Management Tool</h2>
+          <p>Index navigation, to-do alerts, and course search with approval status filtering.</p>
+        </div>
+      </div>
+
+      <div class="screenshot-row">
+        <figure class="screenshot-slot">
+          <div class="screenshot-placeholder" data-label="CMT dashboard screenshot">
+            <span>Add <code>assets/images/cmt-dashboard.png</code></span>
+          </div>
+          <figcaption>Dashboard — navigation cards and recent courses</figcaption>
+        </figure>
+        <figure class="screenshot-slot">
+          <div class="screenshot-placeholder" data-label="CMT workflow screenshot">
+            <span>Add <code>assets/images/cmt-workflow.png</code></span>
+          </div>
+          <figcaption>Workflow — approval pipeline view</figcaption>
+        </figure>
+      </div>
+
+      <div class="demo-frame" data-demo="cmt">
+        <div class="demo-chrome">
+          <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
+          <span class="demo-title">CMT — Interactive demo</span>
+        </div>
+        <div class="demo-body cmt-demo">
+          <div class="cmt-alert" id="cmt-alert" hidden>
+            You have <strong id="cmt-todo-count">2</strong> course(s) waiting your action.
+            <button type="button" class="cmt-link" data-action="show-todo">My To-Do List</button>
+          </div>
+
+          <h3 class="demo-heading">Course Request and Management Tool</h3>
+
+          <div class="cmt-card-grid" id="cmt-nav">
+            <button type="button" class="cmt-card" data-view="courses">
+              <strong>Courses</strong>
+              <span>Search and view courses</span>
+            </button>
+            <button type="button" class="cmt-card" data-view="create">
+              <strong>Course Management</strong>
+              <span>Create and populate courses</span>
+            </button>
+            <button type="button" class="cmt-card active" data-view="todo">
+              <strong>My To-Do List</strong>
+              <span>Courses awaiting your action</span>
+            </button>
+            <button type="button" class="cmt-card" data-view="pending">
+              <strong>Pending Approvals</strong>
+              <span>Courses submitted for approval</span>
+            </button>
+            <button type="button" class="cmt-card" data-view="workflow">
+              <strong>Workflow</strong>
+              <span>View workflow configuration</span>
+            </button>
+            <button type="button" class="cmt-card" data-view="admin">
+              <strong>Admin</strong>
+              <span>Admin area</span>
+            </button>
+          </div>
+
+          <div class="cmt-panel" id="cmt-panel">
+            <div class="cmt-toolbar">
+              <div class="cmt-toggle-group" role="group" aria-label="Course status filter">
+                <button type="button" class="cmt-toggle active" data-filter="approved">Approved</button>
+                <button type="button" class="cmt-toggle" data-filter="pending">Pending</button>
+                <button type="button" class="cmt-toggle" data-filter="draft">Draft</button>
+              </div>
+              <input type="search" class="cmt-search" id="cmt-search" placeholder="Search courses…" aria-label="Search courses">
+            </div>
+            <div class="cmt-table-wrap">
+              <table class="cmt-table" id="cmt-table">
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    <th>Title</th>
+                    <th>Term</th>
+                    <th>Status</th>
+                    <th>Updated</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WRTool -->
+    <section class="showcase-section container section-alt" id="wrtool">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-tag">WRTool · Blazor</span>
+          <h2>Withdrawal &amp; Reinstatement Tool</h2>
+          <p>Role-based landing page and multi-step withdrawal request flow.</p>
+        </div>
+      </div>
+
+      <div class="screenshot-row">
+        <figure class="screenshot-slot">
+          <div class="screenshot-placeholder" data-label="WRTool home screenshot">
+            <span>Add <code>assets/images/wrtool-home.png</code></span>
+          </div>
+          <figcaption>Home — role-based navigation cards</figcaption>
+        </figure>
+        <figure class="screenshot-slot">
+          <div class="screenshot-placeholder" data-label="WRTool student flow screenshot">
+            <span>Add <code>assets/images/wrtool-student.png</code></span>
+          </div>
+          <figcaption>Student — course withdrawal form</figcaption>
+        </figure>
+      </div>
+
+      <div class="demo-frame" data-demo="wrtool">
+        <div class="demo-chrome">
+          <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
+          <span class="demo-title">WRTool — Interactive demo</span>
+        </div>
+        <div class="demo-body wrtool-demo">
+          <div class="wrtool-layout">
+            <aside class="wrtool-sidebar">
+              <p class="wrtool-brand">Wake Technical Community College</p>
+              <p class="wrtool-app-name">Withdrawal and Reinstatement Tool</p>
+              <nav class="wrtool-nav" id="wrtool-role-nav">
+                <button type="button" class="wrtool-nav-item active" data-role="student">Student Withdrawal</button>
+                <button type="button" class="wrtool-nav-item" data-role="instructor">Instructor Processing</button>
+                <button type="button" class="wrtool-nav-item" data-role="registrar">Registrar Processing</button>
+                <button type="button" class="wrtool-nav-item" data-role="reports">Reports</button>
+              </nav>
+            </aside>
+            <div class="wrtool-main">
+              <div class="wrtool-cards" id="wrtool-home">
+                <button type="button" class="wrtool-card" data-role="student">
+                  <div class="wrtool-card-icon">📋</div>
+                  <h4>Student Course Withdrawal</h4>
+                  <p>Navigate to withdrawal from enrolled courses</p>
+                </button>
+                <button type="button" class="wrtool-card" data-role="instructor">
+                  <div class="wrtool-card-icon">🔄</div>
+                  <h4>Instructor Processing</h4>
+                  <p>Process withdrawals and reinstatements</p>
+                </button>
+                <button type="button" class="wrtool-card" data-role="registrar">
+                  <div class="wrtool-card-icon">🔒</div>
+                  <h4>Registrar Processing</h4>
+                  <p>Process withdrawals and reinstatements</p>
+                </button>
+                <button type="button" class="wrtool-card" data-role="reports">
+                  <div class="wrtool-card-icon">📊</div>
+                  <h4>Reports</h4>
+                  <p>View withdrawal and reinstatement reports</p>
+                </button>
+              </div>
+
+              <div class="wrtool-flow" id="wrtool-flow" hidden>
+                <button type="button" class="wrtool-back" id="wrtool-back">&larr; Back to home</button>
+                <h4 id="wrtool-flow-title">Student Course Withdrawal</h4>
+                <ol class="wrtool-steps" id="wrtool-steps">
+                  <li class="active">Select course</li>
+                  <li>Confirm reason</li>
+                  <li>Review &amp; submit</li>
+                  <li>Instructor sign-off</li>
+                </ol>
+                <div class="wrtool-step-content" id="wrtool-step-content">
+                  <label class="wrtool-field">
+                    <span>Enrolled course</span>
+                    <select id="wrtool-course">
+                      <option value="">Choose a course…</option>
+                      <option value="csc-120">CSC-120 — Intro to Programming</option>
+                      <option value="mat-171">MAT-171 — Precalculus Algebra</option>
+                      <option value="eng-111">ENG-111 — Writing &amp; Inquiry</option>
+                    </select>
+                  </label>
+                  <button type="button" class="btn btn-primary btn-sm" id="wrtool-next">Continue</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CMS / PPG -->
+    <section class="showcase-section container" id="cms">
+      <div class="showcase-header">
+        <div>
+          <span class="showcase-tag">CMS · PDF Preview</span>
+          <h2>Program Planning Guides</h2>
+          <p>PPG builder with full-viewport PDF preview and export.</p>
+        </div>
+      </div>
+
+      <div class="screenshot-row">
+        <figure class="screenshot-slot">
+          <div class="screenshot-placeholder" data-label="PPG builder screenshot">
+            <span>Add <code>assets/images/ppg-builder.png</code></span>
+          </div>
+          <figcaption>PPG builder — curriculum sections editor</figcaption>
+        </figure>
+        <figure class="screenshot-slot">
+          <div class="screenshot-placeholder" data-label="PDF preview screenshot">
+            <span>Add <code>assets/images/ppg-pdf-preview.png</code></span>
+          </div>
+          <figcaption>PDF preview — full-height dialog</figcaption>
+        </figure>
+      </div>
+
+      <div class="demo-frame" data-demo="cms">
+        <div class="demo-chrome">
+          <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
+          <span class="demo-title">CMS — PDF preview demo</span>
+        </div>
+        <div class="demo-body cms-demo">
+          <div class="cms-header">
+            <div>
+              <h4>Computer Programming — A25590CP</h4>
+              <p>Academic Year 2025–2026 · Fall 2025 start</p>
+            </div>
+            <div class="cms-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="cms-export">Export PDF</button>
+              <button type="button" class="btn btn-primary btn-sm" id="cms-preview">Preview PDF</button>
+            </div>
+          </div>
+          <div class="cms-sections">
+            <div class="cms-section">
+              <h5>Fall Year 1 — Full Time</h5>
+              <ul>
+                <li><span>CSC-120</span><span>4 cr</span></li>
+                <li><span>ENG-111</span><span>3 cr</span></li>
+                <li><span>MAT-171</span><span>4 cr</span></li>
+              </ul>
+            </div>
+            <div class="cms-section">
+              <h5>Spring Year 1 — Full Time</h5>
+              <ul>
+                <li><span>CSC-151</span><span>4 cr</span></li>
+                <li><span>CTI-110</span><span>3 cr</span></li>
+                <li><span>ACA-122</span><span>1 cr</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdf-overlay" id="pdf-overlay" hidden>
+        <div class="pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="pdf-dialog-title">
+          <div class="pdf-dialog-header">
+            <h3 id="pdf-dialog-title">PDF Preview</h3>
+            <button type="button" class="pdf-close" id="pdf-close" aria-label="Close preview">&times;</button>
+          </div>
+          <div class="pdf-dialog-body">
+            <div class="pdf-mock">
+              <header class="pdf-mock-header">
+                <h4>Program Planning Guide</h4>
+                <p>Computer Programming and Development (A25590CP)</p>
+              </header>
+              <section>
+                <h5>Fall Year 1</h5>
+                <table>
+                  <tr><td>CSC-120 Intro to Programming</td><td>4</td></tr>
+                  <tr><td>ENG-111 Writing &amp; Inquiry</td><td>3</td></tr>
+                  <tr><td>MAT-171 Precalculus Algebra</td><td>4</td></tr>
+                </table>
+              </section>
+              <section>
+                <h5>Spring Year 1</h5>
+                <table>
+                  <tr><td>CSC-151 Java Programming</td><td>4</td></tr>
+                  <tr><td>CTI-110 Web &amp; Computer Concepts</td><td>3</td></tr>
+                </table>
+              </section>
+            </div>
+          </div>
+          <div class="pdf-dialog-footer">
+            <button type="button" class="btn btn-primary btn-sm" id="pdf-close-btn">Close</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><a href="index.html">&larr; Back to portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/showcase.js"></script>
+</body>
+</html>

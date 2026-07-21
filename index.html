@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Michael Kuroda — software developer portfolio. Blazor, .NET, and internal tools at Wake Technical Community College.">
+  <title>Michael Kuroda — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-logo" href="index.html">mk</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="work.html">UI Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <p class="hero-eyebrow">Software Developer</p>
+      <h1>Building internal tools that<br>faculty and staff actually use.</h1>
+      <p class="hero-lead">
+        I design and ship Blazor and .NET applications for higher education —
+        from course management workflows to student withdrawal processing.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="work.html">View UI work</a>
+        <a class="btn btn-ghost" href="#projects">See projects</a>
+      </div>
+    </section>
+
+    <section class="section container" id="about">
+      <div class="section-header">
+        <h2>About</h2>
+        <p>Who I am and what I focus on.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>
+            I'm a developer at <strong>Wake Technical Community College</strong>, building
+            and maintaining enterprise web applications used across the college. My work spans
+            full-stack .NET development, Blazor UI, SQL Server, and integrating with
+            Colleague and Azure AD.
+          </p>
+          <p>
+            I care about clean architecture, accessible interfaces, and shipping features
+            that reduce manual work for registrars, faculty, and curriculum staff.
+          </p>
+        </div>
+        <aside class="about-highlights">
+          <div class="highlight-card">
+            <span class="highlight-label">Focus</span>
+            <span class="highlight-value">Blazor Server &amp; .NET</span>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-label">Domain</span>
+            <span class="highlight-value">Higher Ed / ERP</span>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-label">Approach</span>
+            <span class="highlight-value">Core → Infra → UI</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="projects">
+      <div class="section-header">
+        <h2>Projects</h2>
+        <p>Internal tools I've helped build and maintain.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-card-top">
+            <span class="project-tag">Blazor · MudBlazor</span>
+            <h3>Course Management Tool (CMT)</h3>
+            <p>
+              End-to-end course request and approval workflow for curriculum staff.
+              Search courses, manage proposals, track pending approvals, and administer
+              workflow configuration.
+            </p>
+          </div>
+          <div class="project-meta">
+            <div>
+              <strong>Problem</strong>
+              <p>Course changes moved through email and spreadsheets with no single source of truth.</p>
+            </div>
+            <div>
+              <strong>Approach</strong>
+              <p>Blazor Server app with role-based routing, to-do queues, and admin workflow tooling.</p>
+            </div>
+            <div>
+              <strong>Would improve</strong>
+              <p>Richer audit history and bulk approval actions for high-volume terms.</p>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="work.html#cmt">UI showcase</a>
+            <span class="link-muted">Internal app</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-top">
+            <span class="project-tag">Blazor · Bootstrap</span>
+            <h3>Withdrawal &amp; Reinstatement Tool (WRTool)</h3>
+            <p>
+              Multi-role application for student course withdrawals and reinstatements.
+              Separate flows for students, instructors, registrars, and reporting staff.
+            </p>
+          </div>
+          <div class="project-meta">
+            <div>
+              <strong>Problem</strong>
+              <p>Withdrawal requests required paper forms and manual handoffs between roles.</p>
+            </div>
+            <div>
+              <strong>Approach</strong>
+              <p>Role-gated dashboards, semester configuration, proxy testing, and report exports.</p>
+            </div>
+            <div>
+              <strong>Would improve</strong>
+              <p>Unified MudBlazor redesign for consistency with newer college tools.</p>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="work.html#wrtool">UI showcase</a>
+            <span class="link-muted">Internal app</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-top">
+            <span class="project-tag">Blazor · PDF · CMS</span>
+            <h3>Program Planning Guides (CMS)</h3>
+            <p>
+              Curriculum management module for building program planning guides (PPGs),
+              previewing PDF output, and exporting guides for academic programs.
+            </p>
+          </div>
+          <div class="project-meta">
+            <div>
+              <strong>Problem</strong>
+              <p>PPGs were hard to preview before publish and export varied by guide type.</p>
+            </div>
+            <div>
+              <strong>Approach</strong>
+              <p>Full-viewport PDF preview dialog and live-model export across all guide types.</p>
+            </div>
+            <div>
+              <strong>Would improve</strong>
+              <p>Side-by-side diff when comparing guide versions across academic years.</p>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="work.html#cms">UI showcase</a>
+            <span class="link-muted">Part of Wtcc.Tools</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="skills">
+      <div class="section-header">
+        <h2>Skills &amp; Stack</h2>
+        <p>Technologies I use day to day.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Backend</h3>
+          <ul>
+            <li>C# / .NET 8–10</li>
+            <li>ASP.NET Core</li>
+            <li>Entity Framework Core</li>
+            <li>SQL Server</li>
+            <li>REST APIs</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Frontend</h3>
+          <ul>
+            <li>Blazor Server</li>
+            <li>MudBlazor</li>
+            <li>HTML / CSS / JavaScript</li>
+            <li>Bootstrap</li>
+            <li>Responsive UI patterns</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Platform</h3>
+          <ul>
+            <li>Azure AD / Entra ID</li>
+            <li>Git / Azure DevOps</li>
+            <li>Clean Architecture</li>
+            <li>Serilog</li>
+            <li>PDF generation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="experience">
+      <div class="section-header">
+        <h2>Experience</h2>
+        <p>Where I've been building.</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <time>Present</time>
+          <div>
+            <h3>Software Developer</h3>
+            <p class="timeline-org">Wake Technical Community College</p>
+            <p>
+              Develop and maintain internal web applications including CMT, WRTool,
+              and the Wtcc.Tools platform. Work across Core, Infrastructure, and UI layers
+              following clean architecture conventions.
+            </p>
+          </div>
+        </article>
+      </div>
+      <p class="resume-note">
+        <a href="assets/resume.pdf" class="btn btn-ghost btn-sm">Download resume (PDF)</a>
+        <span class="link-muted">Add your resume to <code>assets/resume.pdf</code></span>
+      </p>
+    </section>
+
+    <section class="section container" id="contact">
+      <div class="section-header">
+        <h2>Contact</h2>
+        <p>Let's connect.</p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-card" href="mailto:your.email@example.com">
+          <span class="contact-label">Email</span>
+          <span>your.email@example.com</span>
+        </a>
+        <a class="contact-card" href="https://github.com/mnkuroda" target="_blank" rel="noopener noreferrer">
+          <span class="contact-label">GitHub</span>
+          <span>github.com/mnkuroda</span>
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">
+          <span class="contact-label">LinkedIn</span>
+          <span>linkedin.com/in/your-profile</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Michael Kuroda</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
