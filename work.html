@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="UI showcase — CMT, WRTool, and CMS interface work by Michael Kuroda.">
-  <title>UI Work — Michael Kuroda</title>
+  <meta name="description" content="UI showcase — CMT, WRTool, and CMS interface work by Mariah Kuroda.">
+  <title>UI Work — Mariah Kuroda</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
   <link rel="stylesheet" href="css/showcase.css">
 </head>
 <body>
@@ -136,9 +137,9 @@
     <section class="showcase-section container section-alt" id="wrtool">
       <div class="showcase-header">
         <div>
-          <span class="showcase-tag">WRTool · Blazor</span>
+          <span class="showcase-tag">WRTool · MudBlazor</span>
           <h2>Withdrawal &amp; Reinstatement Tool</h2>
-          <p>Role-based landing page and multi-step withdrawal request flow.</p>
+          <p>MudBlazor home dashboard, drawer navigation, and student withdrawal workspace — matching wrtool-mud-dev.</p>
         </div>
       </div>
 
@@ -147,7 +148,7 @@
           <div class="screenshot-placeholder" data-label="WRTool home screenshot">
             <span>Add <code>assets/images/wrtool-home.png</code></span>
           </div>
-          <figcaption>Home — role-based navigation cards</figcaption>
+          <figcaption>Home — persona dashboard with student schedule</figcaption>
         </figure>
         <figure class="screenshot-slot">
           <div class="screenshot-placeholder" data-label="WRTool student flow screenshot">
@@ -162,63 +163,265 @@
           <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
           <span class="demo-title">WRTool — Interactive demo</span>
         </div>
-        <div class="demo-body wrtool-demo">
-          <div class="wrtool-layout">
-            <aside class="wrtool-sidebar">
-              <p class="wrtool-brand">Wake Technical Community College</p>
-              <p class="wrtool-app-name">Withdrawal and Reinstatement Tool</p>
-              <nav class="wrtool-nav" id="wrtool-role-nav">
-                <button type="button" class="wrtool-nav-item active" data-role="student">Student Withdrawal</button>
-                <button type="button" class="wrtool-nav-item" data-role="instructor">Instructor Processing</button>
-                <button type="button" class="wrtool-nav-item" data-role="registrar">Registrar Processing</button>
-                <button type="button" class="wrtool-nav-item" data-role="reports">Reports</button>
-              </nav>
-            </aside>
-            <div class="wrtool-main">
-              <div class="wrtool-cards" id="wrtool-home">
-                <button type="button" class="wrtool-card" data-role="student">
-                  <div class="wrtool-card-icon">📋</div>
-                  <h4>Student Course Withdrawal</h4>
-                  <p>Navigate to withdrawal from enrolled courses</p>
-                </button>
-                <button type="button" class="wrtool-card" data-role="instructor">
-                  <div class="wrtool-card-icon">🔄</div>
-                  <h4>Instructor Processing</h4>
-                  <p>Process withdrawals and reinstatements</p>
-                </button>
-                <button type="button" class="wrtool-card" data-role="registrar">
-                  <div class="wrtool-card-icon">🔒</div>
-                  <h4>Registrar Processing</h4>
-                  <p>Process withdrawals and reinstatements</p>
-                </button>
-                <button type="button" class="wrtool-card" data-role="reports">
-                  <div class="wrtool-card-icon">📊</div>
-                  <h4>Reports</h4>
-                  <p>View withdrawal and reinstatement reports</p>
-                </button>
-              </div>
+        <div class="demo-body wrtool-mud" id="wrtool-app">
+          <header class="wr-appbar">
+            <button type="button" class="wr-iconbtn" id="wr-drawer-toggle" aria-label="Toggle menu">
+              <span class="material-icons-outlined">menu</span>
+            </button>
+            <div class="wr-appbar-center">
+              <span class="wr-title-short">WRTool</span>
+              <span class="wr-title-long" id="wr-page-title">WTCC Withdrawal/Reinstatement Tool</span>
+            </div>
+            <div class="wr-appbar-right">
+              <span class="wr-user-pill">MK</span>
+              <button type="button" class="wr-iconbtn" aria-label="Toggle theme">
+                <span class="material-icons-outlined">dark_mode</span>
+              </button>
+            </div>
+          </header>
 
-              <div class="wrtool-flow" id="wrtool-flow" hidden>
-                <button type="button" class="wrtool-back" id="wrtool-back">&larr; Back to home</button>
-                <h4 id="wrtool-flow-title">Student Course Withdrawal</h4>
-                <ol class="wrtool-steps" id="wrtool-steps">
-                  <li class="active">Select course</li>
-                  <li>Confirm reason</li>
-                  <li>Review &amp; submit</li>
-                  <li>Instructor sign-off</li>
-                </ol>
-                <div class="wrtool-step-content" id="wrtool-step-content">
-                  <label class="wrtool-field">
-                    <span>Enrolled course</span>
-                    <select id="wrtool-course">
-                      <option value="">Choose a course…</option>
-                      <option value="csc-120">CSC-120 — Intro to Programming</option>
-                      <option value="mat-171">MAT-171 — Precalculus Algebra</option>
-                      <option value="eng-111">ENG-111 — Writing &amp; Inquiry</option>
+          <div class="wr-shell">
+            <nav class="wr-drawer open" id="wr-drawer" aria-label="WRTool navigation">
+              <a href="#" class="wr-nav-link active" data-view="home">
+                <span class="material-icons-outlined">home</span> Home
+              </a>
+              <a href="#" class="wr-nav-link" data-view="student">
+                <span class="material-icons-outlined">school</span> Student
+              </a>
+              <a href="#" class="wr-nav-link" data-view="instructor">
+                <span class="material-icons-outlined">person</span> Instructor
+              </a>
+              <div class="wr-nav-group">
+                <button type="button" class="wr-nav-group-toggle" id="wr-registrar-toggle">
+                  <span class="material-icons-outlined">assignment</span> Registrar
+                  <span class="material-icons-outlined wr-chevron">expand_more</span>
+                </button>
+                <div class="wr-nav-group-items open" id="wr-registrar-items">
+                  <a href="#" class="wr-nav-sublink">Requests Processing</a>
+                  <a href="#" class="wr-nav-sublink">W/R Reasons</a>
+                  <a href="#" class="wr-nav-sublink">Semester Dates</a>
+                  <a href="#" class="wr-nav-sublink">Registrar Proxy</a>
+                </div>
+              </div>
+              <a href="#" class="wr-nav-link">
+                <span class="material-icons-outlined">analytics</span> Reports
+              </a>
+              <a href="#" class="wr-nav-link wr-nav-dev">
+                <span class="material-icons-outlined">science</span> Test settings
+              </a>
+            </nav>
+
+            <main class="wr-main">
+              <div class="wr-dev-banner">Development Mode</div>
+
+              <div class="wr-view" id="wr-view-home">
+                <div class="wr-admin-bar">
+                  <p class="wr-admin-label">Administrator — dashboard preview</p>
+                  <label class="wr-select-label">
+                    Home dashboard layout
+                    <select id="wr-persona">
+                      <option value="all" selected>All sections</option>
+                      <option value="student">Student</option>
+                      <option value="faculty">Faculty</option>
+                      <option value="registrar">Registrar</option>
                     </select>
                   </label>
-                  <button type="button" class="btn btn-primary btn-sm" id="wrtool-next">Continue</button>
                 </div>
+
+                <section class="wr-dash-section" data-persona="student">
+                  <h3 class="wr-section-title">Student</h3>
+                  <div class="wr-dash-grid wr-dash-grid-3">
+                    <article class="wr-dash-card wr-dash-card--student">
+                      <div class="wr-card-head">
+                        <span class="wr-avatar wr-avatar--primary"><span class="material-icons-outlined">school</span></span>
+                        <div>
+                          <h4>Student workspace</h4>
+                          <p>WR Tool — your courses</p>
+                        </div>
+                      </div>
+                      <p class="wr-card-blurb">Start or track withdrawal and reinstatement requests for your Wake Tech classes. You'll see enrollment, policy reminders, and request status.</p>
+                      <button type="button" class="wr-btn wr-btn--filled" data-goto="student">
+                        <span class="material-icons-outlined">arrow_forward</span> Go to Student
+                      </button>
+                    </article>
+                    <article class="wr-dash-card wr-dash-card--forms">
+                      <div class="wr-card-head">
+                        <span class="wr-avatar wr-avatar--secondary"><span class="material-icons-outlined">description</span></span>
+                        <div>
+                          <h4>Student forms</h4>
+                          <p>WakeTech SharePoint</p>
+                        </div>
+                      </div>
+                      <p class="wr-card-blurb">Central list of student-facing forms and PDFs maintained by the college — opens in a new tab.</p>
+                      <button type="button" class="wr-btn wr-btn--filled"><span class="material-icons-outlined">open_in_new</span> Open forms</button>
+                    </article>
+                    <article class="wr-dash-card wr-dash-card--blackboard">
+                      <div class="wr-card-head">
+                        <span class="wr-avatar wr-avatar--neutral"><span class="material-icons-outlined">menu_book</span></span>
+                        <div>
+                          <h4>Blackboard Learn</h4>
+                          <p>Course sites &amp; online learning</p>
+                        </div>
+                      </div>
+                      <p class="wr-card-blurb">Access Blackboard courses, assignments, grades, and announcements for Wake Tech sections.</p>
+                      <button type="button" class="wr-btn wr-btn--filled"><span class="material-icons-outlined">open_in_new</span> Open Blackboard</button>
+                    </article>
+                  </div>
+
+                  <article class="wr-dash-card wr-dash-card--schedule wr-schedule-card">
+                    <div class="wr-card-head">
+                      <span class="wr-avatar wr-avatar--info"><span class="material-icons-outlined">calendar_view_week</span></span>
+                      <div>
+                        <h4>Your Spring 2026 Schedule</h4>
+                        <p>Enrolled sections</p>
+                      </div>
+                    </div>
+                    <p class="wr-card-blurb">Classes enrolled this term. Use Student for withdrawals and reinstatements.</p>
+                    <div class="wr-table-wrap">
+                      <table class="wr-table">
+                        <thead>
+                          <tr><th>Course</th><th>Title</th><th>Instructor</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td>CSC-120</td><td>Intro to Programming</td><td>Dr. Patel</td><td>Enrolled</td></tr>
+                          <tr><td>MAT-171</td><td>Precalculus Algebra</td><td>Ms. Chen</td><td>Enrolled</td></tr>
+                          <tr><td>ENG-111</td><td>Writing &amp; Inquiry</td><td>Mr. Brooks</td><td>Enrolled</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <button type="button" class="wr-btn wr-btn--filled" data-goto="student">
+                      <span class="material-icons-outlined">arrow_forward</span> Go to Student
+                    </button>
+                  </article>
+                </section>
+
+                <section class="wr-dash-section" data-persona="faculty">
+                  <h3 class="wr-section-title">Faculty</h3>
+                  <div class="wr-dash-grid wr-dash-grid-2">
+                    <article class="wr-dash-card wr-dash-card--faculty">
+                      <div class="wr-card-head">
+                        <span class="wr-avatar wr-avatar--success"><span class="material-icons-outlined">how_to_reg</span></span>
+                        <div>
+                          <h4>Self Service attendance</h4>
+                          <p>Enter attendance &amp; LDA</p>
+                        </div>
+                      </div>
+                      <p class="wr-card-blurb">Enter attendance in Self Service and keep last date of attendance current. Wake Tech requires students to attend at least 90% of scheduled class meetings.</p>
+                      <button type="button" class="wr-btn wr-btn--filled"><span class="material-icons-outlined">open_in_new</span> Open Self Service</button>
+                    </article>
+                    <article class="wr-dash-card wr-dash-card--faculty">
+                      <div class="wr-card-head">
+                        <span class="wr-avatar wr-avatar--success"><span class="material-icons-outlined">pending_actions</span></span>
+                        <div>
+                          <h4>Action items</h4>
+                          <p>Withdrawals awaiting review</p>
+                        </div>
+                      </div>
+                      <ul class="wr-action-list">
+                        <li><strong>CSC-120</strong> — withdrawal request <span class="wr-chip wr-chip--warn">Pending</span></li>
+                        <li><strong>ENG-111</strong> — reinstatement request <span class="wr-chip wr-chip--info">New</span></li>
+                      </ul>
+                    </article>
+                  </div>
+                </section>
+
+                <section class="wr-dash-section" data-persona="registrar">
+                  <h3 class="wr-section-title">Registrar &amp; reports</h3>
+                  <div class="wr-dash-grid wr-dash-grid-2">
+                    <article class="wr-dash-card wr-dash-card--registrar">
+                      <div class="wr-card-head">
+                        <span class="wr-avatar wr-avatar--warning"><span class="material-icons-outlined">assignment</span></span>
+                        <div>
+                          <h4>Registrar processing</h4>
+                          <p>Queue &amp; decisions</p>
+                        </div>
+                      </div>
+                      <p class="wr-card-blurb">Work withdrawal and reinstatement queues: approve or deny requests and keep processing aligned with semester rules.</p>
+                      <button type="button" class="wr-btn wr-btn--filled"><span class="material-icons-outlined">arrow_forward</span> Go to Registrar</button>
+                    </article>
+                    <article class="wr-dash-card wr-dash-card--reports">
+                      <div class="wr-card-head">
+                        <span class="wr-avatar wr-avatar--info"><span class="material-icons-outlined">analytics</span></span>
+                        <div>
+                          <h4>Reports</h4>
+                          <p>WR Tool analytics</p>
+                        </div>
+                      </div>
+                      <p class="wr-card-blurb">Run operational reports on withdrawals, reinstatements, timing, and declinations.</p>
+                      <button type="button" class="wr-btn wr-btn--filled"><span class="material-icons-outlined">arrow_forward</span> Go to Reports</button>
+                    </article>
+                  </div>
+                </section>
+              </div>
+
+              <div class="wr-view" id="wr-view-student" hidden>
+                <h2 class="wr-page-heading">Student Withdrawal</h2>
+                <div class="wr-alert wr-alert--outlined">
+                  <strong>Course withdrawal impacts on financial aid</strong>
+                  <p>Always check with the Financial Aid Office. Withdrawals factor negatively into your completion rate and could affect eligibility. Withdrawals do not result in a refund.</p>
+                </div>
+                <div class="wr-course-grid">
+                  <article class="wr-course-card">
+                    <h3>CSC-120</h3>
+                    <p class="wr-course-sub">Intro to Programming</p>
+                    <dl class="wr-course-meta">
+                      <div><dt>Instructor</dt><dd>Dr. Patel</dd></div>
+                      <div><dt>Status</dt><dd>Enrolled</dd></div>
+                      <div><dt>Credit Hours</dt><dd>4</dd></div>
+                    </dl>
+                    <button type="button" class="wr-btn wr-btn--error wr-withdraw-btn" data-course="CSC-120">
+                      <span class="material-icons-outlined">remove_circle_outline</span> Request Withdrawal
+                    </button>
+                  </article>
+                  <article class="wr-course-card">
+                    <h3>MAT-171</h3>
+                    <p class="wr-course-sub">Precalculus Algebra</p>
+                    <dl class="wr-course-meta">
+                      <div><dt>Instructor</dt><dd>Ms. Chen</dd></div>
+                      <div><dt>Status</dt><dd>Enrolled</dd></div>
+                      <div><dt>Credit Hours</dt><dd>4</dd></div>
+                    </dl>
+                    <button type="button" class="wr-btn wr-btn--error wr-withdraw-btn" data-course="MAT-171">
+                      <span class="material-icons-outlined">remove_circle_outline</span> Request Withdrawal
+                    </button>
+                  </article>
+                  <article class="wr-course-card">
+                    <h3>ENG-111</h3>
+                    <p class="wr-course-sub">Writing &amp; Inquiry</p>
+                    <dl class="wr-course-meta">
+                      <div><dt>Instructor</dt><dd>Mr. Brooks</dd></div>
+                      <div><dt>Status</dt><dd>Pending withdrawal</dd></div>
+                      <div><dt>Credit Hours</dt><dd>3</dd></div>
+                    </dl>
+                    <button type="button" class="wr-btn wr-btn--outlined" disabled>Contact Instructor</button>
+                  </article>
+                </div>
+              </div>
+
+              <footer class="wr-footer">&copy; 2026 — Wake Technical Community College</footer>
+            </main>
+          </div>
+
+          <div class="wr-dialog-overlay" id="wr-dialog" hidden>
+            <div class="wr-dialog" role="dialog" aria-modal="true">
+              <div class="wr-dialog-header">
+                <h3>Withdrawal request</h3>
+                <button type="button" class="wr-iconbtn" id="wr-dialog-close" aria-label="Close">&times;</button>
+              </div>
+              <div class="wr-dialog-body">
+                <p>Submit a withdrawal request for <strong id="wr-dialog-course">CSC-120</strong>?</p>
+                <label class="wr-select-label">
+                  Reason
+                  <select>
+                    <option>Schedule conflict</option>
+                    <option>Personal circumstances</option>
+                    <option>Academic difficulty</option>
+                  </select>
+                </label>
+              </div>
+              <div class="wr-dialog-footer">
+                <button type="button" class="wr-btn wr-btn--text" id="wr-dialog-cancel">Cancel</button>
+                <button type="button" class="wr-btn wr-btn--filled wr-btn--error" id="wr-dialog-submit">Submit request</button>
               </div>
             </div>
           </div>

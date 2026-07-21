@@ -80,109 +80,78 @@ if (showTodoBtn) {
 
 renderCmtTable();
 
-/* WRTool demo */
-const wrtoolHome = document.getElementById('wrtool-home');
-const wrtoolFlow = document.getElementById('wrtool-flow');
-const wrtoolBack = document.getElementById('wrtool-back');
-const wrtoolFlowTitle = document.getElementById('wrtool-flow-title');
-const wrtoolSteps = document.getElementById('wrtool-steps');
-const wrtoolStepContent = document.getElementById('wrtool-step-content');
-const wrtoolNext = document.getElementById('wrtool-next');
+/* WRTool Mud demo */
+const wrDrawer = document.getElementById('wr-drawer');
+const wrDrawerToggle = document.getElementById('wr-drawer-toggle');
+const wrViewHome = document.getElementById('wr-view-home');
+const wrViewStudent = document.getElementById('wr-view-student');
+const wrPageTitle = document.getElementById('wr-page-title');
+const wrPersona = document.getElementById('wr-persona');
+const wrDialog = document.getElementById('wr-dialog');
+const wrDialogCourse = document.getElementById('wr-dialog-course');
 
-const roleTitles = {
-  student: 'Student Course Withdrawal',
-  instructor: 'Instructor Processing',
-  registrar: 'Registrar Processing',
-  reports: 'Reports Dashboard',
-};
-
-let wrtoolStep = 0;
-
-function openWrtoolFlow(role) {
-  if (!wrtoolHome || !wrtoolFlow) return;
-  wrtoolHome.hidden = true;
-  wrtoolFlow.hidden = false;
-  wrtoolStep = 0;
-  if (wrtoolFlowTitle) wrtoolFlowTitle.textContent = roleTitles[role] || 'Withdrawal';
-  updateWrtoolSteps();
-  renderWrtoolStep();
-  document.querySelectorAll('.wrtool-nav-item').forEach((n) => {
-    n.classList.toggle('active', n.dataset.role === role);
-  });
-}
-
-function closeWrtoolFlow() {
-  if (!wrtoolHome || !wrtoolFlow) return;
-  wrtoolHome.hidden = false;
-  wrtoolFlow.hidden = true;
-  wrtoolStep = 0;
-}
-
-function updateWrtoolSteps() {
-  if (!wrtoolSteps) return;
-  wrtoolSteps.querySelectorAll('li').forEach((li, i) => {
-    li.classList.remove('active', 'done');
-    if (i < wrtoolStep) li.classList.add('done');
-    if (i === wrtoolStep) li.classList.add('active');
-  });
-}
-
-function renderWrtoolStep() {
-  if (!wrtoolStepContent) return;
-
-  if (wrtoolStep === 0) {
-    wrtoolStepContent.innerHTML = `
-      <label class="wrtool-field">
-        <span>Enrolled course</span>
-        <select id="wrtool-course">
-          <option value="">Choose a course…</option>
-          <option value="csc-120">CSC-120 — Intro to Programming</option>
-          <option value="mat-171">MAT-171 — Precalculus Algebra</option>
-          <option value="eng-111">ENG-111 — Writing &amp; Inquiry</option>
-        </select>
-      </label>
-      <button type="button" class="btn btn-primary btn-sm" id="wrtool-next">Continue</button>
-    `;
-  } else if (wrtoolStep === 1) {
-    wrtoolStepContent.innerHTML = `
-      <label class="wrtool-field">
-        <span>Withdrawal reason</span>
-        <select id="wrtool-reason">
-          <option value="">Select a reason…</option>
-          <option value="schedule">Schedule conflict</option>
-          <option value="personal">Personal circumstances</option>
-          <option value="academic">Academic difficulty</option>
-        </select>
-      </label>
-      <button type="button" class="btn btn-primary btn-sm" id="wrtool-next">Continue</button>
-    `;
-  } else if (wrtoolStep === 2) {
-    wrtoolStepContent.innerHTML = `
-      <p style="font-size:0.9rem;margin:0 0 1rem">Review your withdrawal request before submitting. Your instructor will be notified to complete their portion.</p>
-      <button type="button" class="btn btn-primary btn-sm" id="wrtool-next">Submit request</button>
-    `;
-  } else {
-    wrtoolStepContent.innerHTML = `
-      <div style="background:#e8f5e9;border:1px solid #a5d6a7;border-radius:8px;padding:1rem;font-size:0.9rem;color:#2e7d32">
-        Request submitted. Awaiting instructor sign-off.
-      </div>
-    `;
+function wrShowView(view) {
+  const isStudent = view === 'student';
+  if (wrViewHome) wrViewHome.hidden = isStudent;
+  if (wrViewStudent) wrViewStudent.hidden = !isStudent;
+  if (wrPageTitle) {
+    wrPageTitle.textContent = isStudent ? 'Student' : 'WTCC Withdrawal/Reinstatement Tool';
   }
-
-  document.getElementById('wrtool-next')?.addEventListener('click', () => {
-    if (wrtoolStep < 3) {
-      wrtoolStep++;
-      updateWrtoolSteps();
-      renderWrtoolStep();
-    }
+  document.querySelectorAll('.wr-nav-link[data-view]').forEach((link) => {
+    link.classList.toggle('active', link.dataset.view === view);
   });
 }
 
-document.querySelectorAll('.wrtool-card, .wrtool-nav-item').forEach((el) => {
-  el.addEventListener('click', () => openWrtoolFlow(el.dataset.role));
+wrDrawerToggle?.addEventListener('click', () => {
+  wrDrawer?.classList.toggle('open');
 });
 
-wrtoolBack?.addEventListener('click', closeWrtoolFlow);
+document.querySelectorAll('.wr-nav-link[data-view]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    wrShowView(link.dataset.view);
+  });
+});
+
+document.querySelectorAll('[data-goto="student"]').forEach((btn) => {
+  btn.addEventListener('click', () => wrShowView('student'));
+});
+
+document.getElementById('wr-registrar-toggle')?.addEventListener('click', () => {
+  document.getElementById('wr-registrar-items')?.classList.toggle('open');
+});
+
+wrPersona?.addEventListener('change', (e) => {
+  const val = e.target.value;
+  document.querySelectorAll('.wr-dash-section').forEach((section) => {
+    const persona = section.dataset.persona;
+    section.hidden = val !== 'all' && val !== persona;
+  });
+});
+
+function wrOpenDialog(course) {
+  if (wrDialogCourse) wrDialogCourse.textContent = course;
+  if (wrDialog) wrDialog.hidden = false;
+}
+
+function wrCloseDialog() {
+  if (wrDialog) wrDialog.hidden = true;
+}
+
+document.querySelectorAll('.wr-withdraw-btn').forEach((btn) => {
+  btn.addEventListener('click', () => wrOpenDialog(btn.dataset.course));
+});
+
+document.getElementById('wr-dialog-close')?.addEventListener('click', wrCloseDialog);
+document.getElementById('wr-dialog-cancel')?.addEventListener('click', wrCloseDialog);
+document.getElementById('wr-dialog-submit')?.addEventListener('click', () => {
+  wrCloseDialog();
+  const snack = document.createElement('div');
+  snack.className = 'wr-snackbar';
+  snack.textContent = 'Withdrawal request submitted — awaiting instructor sign-off.';
+  document.getElementById('wrtool-app')?.appendChild(snack);
+  setTimeout(() => snack.remove(), 3500);
+});
 
 /* CMS PDF preview */
 const pdfOverlay = document.getElementById('pdf-overlay');
