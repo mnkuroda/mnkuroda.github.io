@@ -1,4 +1,4 @@
-/* CMT demo data */
+/* Course workflow demo data */
 const cmtCourses = [
   { code: 'CSC-120', title: 'Intro to Programming', term: 'Fall 2025', status: 'approved', updated: 'Mar 12' },
   { code: 'MAT-171', title: 'Precalculus Algebra', term: 'Fall 2025', status: 'pending', updated: 'Mar 10' },
@@ -80,7 +80,7 @@ if (showTodoBtn) {
 
 renderCmtTable();
 
-/* WRTool Mud demo */
+/* Records workflow demo */
 const wrDrawer = document.getElementById('wr-drawer');
 const wrDrawerToggle = document.getElementById('wr-drawer-toggle');
 const wrViewHome = document.getElementById('wr-view-home');
@@ -95,7 +95,7 @@ function wrShowView(view) {
   if (wrViewHome) wrViewHome.hidden = isStudent;
   if (wrViewStudent) wrViewStudent.hidden = !isStudent;
   if (wrPageTitle) {
-    wrPageTitle.textContent = isStudent ? 'Student' : 'WTCC Withdrawal/Reinstatement Tool';
+    wrPageTitle.textContent = isStudent ? 'Student' : 'Student Records Workflow';
   }
   document.querySelectorAll('.wr-nav-link[data-view]').forEach((link) => {
     link.classList.toggle('active', link.dataset.view === view);
@@ -173,12 +173,12 @@ document.addEventListener('keydown', (e) => {
 
 /* Auto-load screenshots if present */
 const screenshotMap = {
-  'cmt-dashboard.png': 'cmt-dashboard.png',
-  'cmt-workflow.png': 'cmt-workflow.png',
-  'wrtool-home.png': 'wrtool-home.png',
-  'wrtool-student.png': 'wrtool-student.png',
-  'ppg-builder.png': 'ppg-builder.png',
-  'ppg-pdf-preview.png': 'ppg-pdf-preview.png',
+  'course-workflow-dashboard.png': 'course-workflow-dashboard.png',
+  'course-workflow-pipeline.png': 'course-workflow-pipeline.png',
+  'records-workflow-home.png': 'records-workflow-home.png',
+  'records-workflow-student.png': 'records-workflow-student.png',
+  'guide-builder.png': 'guide-builder.png',
+  'guide-pdf-preview.png': 'guide-pdf-preview.png',
 };
 
 document.querySelectorAll('.screenshot-placeholder').forEach((slot) => {

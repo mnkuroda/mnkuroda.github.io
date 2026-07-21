@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="UI showcase — CMT, WRTool, and CMS interface work by Mariah Kuroda.">
-  <title>UI Work — Mariah Kuroda</title>
+  <meta name="description" content="UI showcase — interactive Blazor application patterns and interface work.">
+  <title>UI Work — Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 <body>
   <header class="site-header">
     <nav class="nav container" aria-label="Main">
-      <a class="nav-logo" href="index.html">mk</a>
+      <a class="nav-logo" href="index.html">dev</a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
@@ -35,40 +35,40 @@
       <p class="hero-eyebrow">UI Showcase</p>
       <h1>Interactive recreations &amp; screenshots</h1>
       <p class="hero-lead">
-        Patterns from production Blazor apps — card navigation, data tables, status workflows,
-        and role-based dashboards. Drop screenshots into <code>assets/images/</code> to replace placeholders.
+        Generic patterns from enterprise Blazor apps — card navigation, data tables, status workflows,
+        and role-based dashboards. All data shown is fabricated for demonstration.
       </p>
     </section>
 
-    <!-- CMT -->
-    <section class="showcase-section container" id="cmt">
+    <!-- Course workflow -->
+    <section class="showcase-section container" id="course-workflow">
       <div class="showcase-header">
         <div>
-          <span class="showcase-tag">CMT · MudBlazor</span>
-          <h2>Course Management Tool</h2>
+          <span class="showcase-tag">MudBlazor</span>
+          <h2>Course Workflow Application</h2>
           <p>Index navigation, to-do alerts, and course search with approval status filtering.</p>
         </div>
       </div>
 
       <div class="screenshot-row">
         <figure class="screenshot-slot">
-          <div class="screenshot-placeholder" data-label="CMT dashboard screenshot">
-            <span>Add <code>assets/images/cmt-dashboard.png</code></span>
+          <div class="screenshot-placeholder" data-label="Course workflow dashboard screenshot">
+            <span>Add <code>assets/images/course-workflow-dashboard.png</code></span>
           </div>
           <figcaption>Dashboard — navigation cards and recent courses</figcaption>
         </figure>
         <figure class="screenshot-slot">
-          <div class="screenshot-placeholder" data-label="CMT workflow screenshot">
-            <span>Add <code>assets/images/cmt-workflow.png</code></span>
+          <div class="screenshot-placeholder" data-label="Course workflow pipeline screenshot">
+            <span>Add <code>assets/images/course-workflow-pipeline.png</code></span>
           </div>
           <figcaption>Workflow — approval pipeline view</figcaption>
         </figure>
       </div>
 
-      <div class="demo-frame" data-demo="cmt">
+      <div class="demo-frame" data-demo="course-workflow">
         <div class="demo-chrome">
           <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
-          <span class="demo-title">CMT — Interactive demo</span>
+          <span class="demo-title">Course workflow — interactive demo</span>
         </div>
         <div class="demo-body cmt-demo">
           <div class="cmt-alert" id="cmt-alert" hidden>
@@ -76,7 +76,7 @@
             <button type="button" class="cmt-link" data-action="show-todo">My To-Do List</button>
           </div>
 
-          <h3 class="demo-heading">Course Request and Management Tool</h3>
+          <h3 class="demo-heading">Course Request and Management</h3>
 
           <div class="cmt-card-grid" id="cmt-nav">
             <button type="button" class="cmt-card" data-view="courses">
@@ -133,35 +133,35 @@
       </div>
     </section>
 
-    <!-- WRTool -->
-    <section class="showcase-section container section-alt" id="wrtool">
+    <!-- Records workflow -->
+    <section class="showcase-section container section-alt" id="records-workflow">
       <div class="showcase-header">
         <div>
-          <span class="showcase-tag">WRTool · MudBlazor</span>
-          <h2>Withdrawal &amp; Reinstatement Tool</h2>
-          <p>MudBlazor home dashboard, drawer navigation, and student withdrawal workspace — matching wrtool-mud-dev.</p>
+          <span class="showcase-tag">MudBlazor</span>
+          <h2>Student Records Workflow Application</h2>
+          <p>Home dashboard, drawer navigation, and student withdrawal workspace.</p>
         </div>
       </div>
 
       <div class="screenshot-row">
         <figure class="screenshot-slot">
-          <div class="screenshot-placeholder" data-label="WRTool home screenshot">
-            <span>Add <code>assets/images/wrtool-home.png</code></span>
+          <div class="screenshot-placeholder" data-label="Records workflow home screenshot">
+            <span>Add <code>assets/images/records-workflow-home.png</code></span>
           </div>
           <figcaption>Home — persona dashboard with student schedule</figcaption>
         </figure>
         <figure class="screenshot-slot">
-          <div class="screenshot-placeholder" data-label="WRTool student flow screenshot">
-            <span>Add <code>assets/images/wrtool-student.png</code></span>
+          <div class="screenshot-placeholder" data-label="Records workflow student screenshot">
+            <span>Add <code>assets/images/records-workflow-student.png</code></span>
           </div>
           <figcaption>Student — course withdrawal form</figcaption>
         </figure>
       </div>
 
-      <div class="demo-frame" data-demo="wrtool">
+      <div class="demo-frame" data-demo="records-workflow">
         <div class="demo-chrome">
           <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
-          <span class="demo-title">WRTool — Interactive demo</span>
+          <span class="demo-title">Records workflow — interactive demo</span>
         </div>
         <div class="demo-body wrtool-mud" id="wrtool-app">
           <header class="wr-appbar">
@@ -169,11 +169,11 @@
               <span class="material-icons-outlined">menu</span>
             </button>
             <div class="wr-appbar-center">
-              <span class="wr-title-short">WRTool</span>
-              <span class="wr-title-long" id="wr-page-title">WTCC Withdrawal/Reinstatement Tool</span>
+              <span class="wr-title-short">Portal</span>
+              <span class="wr-title-long" id="wr-page-title">Student Records Workflow</span>
             </div>
             <div class="wr-appbar-right">
-              <span class="wr-user-pill">MK</span>
+              <span class="wr-user-pill">U</span>
               <button type="button" class="wr-iconbtn" aria-label="Toggle theme">
                 <span class="material-icons-outlined">dark_mode</span>
               </button>
@@ -181,7 +181,7 @@
           </header>
 
           <div class="wr-shell">
-            <nav class="wr-drawer open" id="wr-drawer" aria-label="WRTool navigation">
+            <nav class="wr-drawer open" id="wr-drawer" aria-label="Application navigation">
               <a href="#" class="wr-nav-link active" data-view="home">
                 <span class="material-icons-outlined">home</span> Home
               </a>
@@ -197,10 +197,10 @@
                   <span class="material-icons-outlined wr-chevron">expand_more</span>
                 </button>
                 <div class="wr-nav-group-items open" id="wr-registrar-items">
-                  <a href="#" class="wr-nav-sublink">Requests Processing</a>
-                  <a href="#" class="wr-nav-sublink">W/R Reasons</a>
-                  <a href="#" class="wr-nav-sublink">Semester Dates</a>
-                  <a href="#" class="wr-nav-sublink">Registrar Proxy</a>
+                  <a href="#" class="wr-nav-sublink">Request Processing</a>
+                  <a href="#" class="wr-nav-sublink">Reason Codes</a>
+                  <a href="#" class="wr-nav-sublink">Term Dates</a>
+                  <a href="#" class="wr-nav-sublink">Proxy Access</a>
                 </div>
               </div>
               <a href="#" class="wr-nav-link">
@@ -236,10 +236,10 @@
                         <span class="wr-avatar wr-avatar--primary"><span class="material-icons-outlined">school</span></span>
                         <div>
                           <h4>Student workspace</h4>
-                          <p>WR Tool — your courses</p>
+                          <p>Your enrolled courses</p>
                         </div>
                       </div>
-                      <p class="wr-card-blurb">Start or track withdrawal and reinstatement requests for your Wake Tech classes. You'll see enrollment, policy reminders, and request status.</p>
+                      <p class="wr-card-blurb">Start or track withdrawal and reinstatement requests. View enrollment, policy reminders, and request status.</p>
                       <button type="button" class="wr-btn wr-btn--filled" data-goto="student">
                         <span class="material-icons-outlined">arrow_forward</span> Go to Student
                       </button>
@@ -249,22 +249,22 @@
                         <span class="wr-avatar wr-avatar--secondary"><span class="material-icons-outlined">description</span></span>
                         <div>
                           <h4>Student forms</h4>
-                          <p>WakeTech SharePoint</p>
+                          <p>Institution document portal</p>
                         </div>
                       </div>
-                      <p class="wr-card-blurb">Central list of student-facing forms and PDFs maintained by the college — opens in a new tab.</p>
+                      <p class="wr-card-blurb">Central list of student-facing forms and PDFs maintained by the institution — opens in a new tab.</p>
                       <button type="button" class="wr-btn wr-btn--filled"><span class="material-icons-outlined">open_in_new</span> Open forms</button>
                     </article>
                     <article class="wr-dash-card wr-dash-card--blackboard">
                       <div class="wr-card-head">
                         <span class="wr-avatar wr-avatar--neutral"><span class="material-icons-outlined">menu_book</span></span>
                         <div>
-                          <h4>Blackboard Learn</h4>
+                          <h4>Learning management system</h4>
                           <p>Course sites &amp; online learning</p>
                         </div>
                       </div>
-                      <p class="wr-card-blurb">Access Blackboard courses, assignments, grades, and announcements for Wake Tech sections.</p>
-                      <button type="button" class="wr-btn wr-btn--filled"><span class="material-icons-outlined">open_in_new</span> Open Blackboard</button>
+                      <p class="wr-card-blurb">Access online courses, assignments, grades, and announcements — opens in a new tab.</p>
+                      <button type="button" class="wr-btn wr-btn--filled"><span class="material-icons-outlined">open_in_new</span> Open LMS</button>
                     </article>
                   </div>
 
@@ -283,9 +283,9 @@
                           <tr><th>Course</th><th>Title</th><th>Instructor</th><th>Status</th></tr>
                         </thead>
                         <tbody>
-                          <tr><td>CSC-120</td><td>Intro to Programming</td><td>Dr. Patel</td><td>Enrolled</td></tr>
-                          <tr><td>MAT-171</td><td>Precalculus Algebra</td><td>Ms. Chen</td><td>Enrolled</td></tr>
-                          <tr><td>ENG-111</td><td>Writing &amp; Inquiry</td><td>Mr. Brooks</td><td>Enrolled</td></tr>
+                          <tr><td>CSC-120</td><td>Intro to Programming</td><td>Instructor A</td><td>Enrolled</td></tr>
+                          <tr><td>MAT-171</td><td>Precalculus Algebra</td><td>Instructor B</td><td>Enrolled</td></tr>
+                          <tr><td>ENG-111</td><td>Writing &amp; Inquiry</td><td>Instructor C</td><td>Enrolled</td></tr>
                         </tbody>
                       </table>
                     </div>
@@ -302,19 +302,19 @@
                       <div class="wr-card-head">
                         <span class="wr-avatar wr-avatar--success"><span class="material-icons-outlined">how_to_reg</span></span>
                         <div>
-                          <h4>Self Service attendance</h4>
-                          <p>Enter attendance &amp; LDA</p>
+                          <h4>Attendance entry</h4>
+                          <p>Self-service portal</p>
                         </div>
                       </div>
-                      <p class="wr-card-blurb">Enter attendance in Self Service and keep last date of attendance current. Wake Tech requires students to attend at least 90% of scheduled class meetings.</p>
-                      <button type="button" class="wr-btn wr-btn--filled"><span class="material-icons-outlined">open_in_new</span> Open Self Service</button>
+                      <p class="wr-card-blurb">Enter attendance and keep last date of attendance current. Institution policy requires students to attend a minimum percentage of scheduled class meetings.</p>
+                      <button type="button" class="wr-btn wr-btn--filled"><span class="material-icons-outlined">open_in_new</span> Open portal</button>
                     </article>
                     <article class="wr-dash-card wr-dash-card--faculty">
                       <div class="wr-card-head">
                         <span class="wr-avatar wr-avatar--success"><span class="material-icons-outlined">pending_actions</span></span>
                         <div>
                           <h4>Action items</h4>
-                          <p>Withdrawals awaiting review</p>
+                          <p>Requests awaiting review</p>
                         </div>
                       </div>
                       <ul class="wr-action-list">
@@ -336,7 +336,7 @@
                           <p>Queue &amp; decisions</p>
                         </div>
                       </div>
-                      <p class="wr-card-blurb">Work withdrawal and reinstatement queues: approve or deny requests and keep processing aligned with semester rules.</p>
+                      <p class="wr-card-blurb">Work withdrawal and reinstatement queues: approve or deny requests and keep processing aligned with term rules.</p>
                       <button type="button" class="wr-btn wr-btn--filled"><span class="material-icons-outlined">arrow_forward</span> Go to Registrar</button>
                     </article>
                     <article class="wr-dash-card wr-dash-card--reports">
@@ -344,7 +344,7 @@
                         <span class="wr-avatar wr-avatar--info"><span class="material-icons-outlined">analytics</span></span>
                         <div>
                           <h4>Reports</h4>
-                          <p>WR Tool analytics</p>
+                          <p>Operational analytics</p>
                         </div>
                       </div>
                       <p class="wr-card-blurb">Run operational reports on withdrawals, reinstatements, timing, and declinations.</p>
@@ -365,7 +365,7 @@
                     <h3>CSC-120</h3>
                     <p class="wr-course-sub">Intro to Programming</p>
                     <dl class="wr-course-meta">
-                      <div><dt>Instructor</dt><dd>Dr. Patel</dd></div>
+                      <div><dt>Instructor</dt><dd>Instructor A</dd></div>
                       <div><dt>Status</dt><dd>Enrolled</dd></div>
                       <div><dt>Credit Hours</dt><dd>4</dd></div>
                     </dl>
@@ -377,7 +377,7 @@
                     <h3>MAT-171</h3>
                     <p class="wr-course-sub">Precalculus Algebra</p>
                     <dl class="wr-course-meta">
-                      <div><dt>Instructor</dt><dd>Ms. Chen</dd></div>
+                      <div><dt>Instructor</dt><dd>Instructor B</dd></div>
                       <div><dt>Status</dt><dd>Enrolled</dd></div>
                       <div><dt>Credit Hours</dt><dd>4</dd></div>
                     </dl>
@@ -389,7 +389,7 @@
                     <h3>ENG-111</h3>
                     <p class="wr-course-sub">Writing &amp; Inquiry</p>
                     <dl class="wr-course-meta">
-                      <div><dt>Instructor</dt><dd>Mr. Brooks</dd></div>
+                      <div><dt>Instructor</dt><dd>Instructor C</dd></div>
                       <div><dt>Status</dt><dd>Pending withdrawal</dd></div>
                       <div><dt>Credit Hours</dt><dd>3</dd></div>
                     </dl>
@@ -398,7 +398,7 @@
                 </div>
               </div>
 
-              <footer class="wr-footer">&copy; 2026 — Wake Technical Community College</footer>
+              <footer class="wr-footer">&copy; 2026 — Institution name placeholder</footer>
             </main>
           </div>
 
@@ -429,40 +429,40 @@
       </div>
     </section>
 
-    <!-- CMS / PPG -->
-    <section class="showcase-section container" id="cms">
+    <!-- Curriculum planning -->
+    <section class="showcase-section container" id="curriculum-planning">
       <div class="showcase-header">
         <div>
-          <span class="showcase-tag">CMS · PDF Preview</span>
-          <h2>Program Planning Guides</h2>
-          <p>PPG builder with full-viewport PDF preview and export.</p>
+          <span class="showcase-tag">PDF Preview</span>
+          <h2>Curriculum Planning Module</h2>
+          <p>Program guide builder with full-viewport PDF preview and export.</p>
         </div>
       </div>
 
       <div class="screenshot-row">
         <figure class="screenshot-slot">
-          <div class="screenshot-placeholder" data-label="PPG builder screenshot">
-            <span>Add <code>assets/images/ppg-builder.png</code></span>
+          <div class="screenshot-placeholder" data-label="Guide builder screenshot">
+            <span>Add <code>assets/images/guide-builder.png</code></span>
           </div>
-          <figcaption>PPG builder — curriculum sections editor</figcaption>
+          <figcaption>Guide builder — curriculum sections editor</figcaption>
         </figure>
         <figure class="screenshot-slot">
           <div class="screenshot-placeholder" data-label="PDF preview screenshot">
-            <span>Add <code>assets/images/ppg-pdf-preview.png</code></span>
+            <span>Add <code>assets/images/guide-pdf-preview.png</code></span>
           </div>
           <figcaption>PDF preview — full-height dialog</figcaption>
         </figure>
       </div>
 
-      <div class="demo-frame" data-demo="cms">
+      <div class="demo-frame" data-demo="curriculum-planning">
         <div class="demo-chrome">
           <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
-          <span class="demo-title">CMS — PDF preview demo</span>
+          <span class="demo-title">Curriculum planning — PDF preview demo</span>
         </div>
         <div class="demo-body cms-demo">
           <div class="cms-header">
             <div>
-              <h4>Computer Programming — A25590CP</h4>
+              <h4>Applied Technology — PROG-100</h4>
               <p>Academic Year 2025–2026 · Fall 2025 start</p>
             </div>
             <div class="cms-actions">
@@ -501,7 +501,7 @@
             <div class="pdf-mock">
               <header class="pdf-mock-header">
                 <h4>Program Planning Guide</h4>
-                <p>Computer Programming and Development (A25590CP)</p>
+                <p>Applied Technology (PROG-100)</p>
               </header>
               <section>
                 <h5>Fall Year 1</h5>

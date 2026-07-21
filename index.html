@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mariah Kuroda — software developer portfolio. Blazor, .NET, and internal tools at Wake Technical Community College.">
-  <title>Mariah Kuroda — Portfolio</title>
+  <meta name="description" content="Software developer portfolio — Blazor, .NET, and enterprise web applications in higher education.">
+  <title>Portfolio — Software Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <body>
   <header class="site-header" id="top">
     <nav class="nav container" aria-label="Main">
-      <a class="nav-logo" href="index.html">mk</a>
+      <a class="nav-logo" href="index.html">dev</a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
@@ -31,10 +31,10 @@
   <main>
     <section class="hero container">
       <p class="hero-eyebrow">Software Developer</p>
-      <h1>Building internal tools that<br>faculty and staff actually use.</h1>
+      <h1>Building internal tools that<br>staff actually use.</h1>
       <p class="hero-lead">
         I design and ship Blazor and .NET applications for higher education —
-        from course management workflows to student withdrawal processing.
+        from course approval workflows to student records processing.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="work.html">View UI work</a>
@@ -50,10 +50,10 @@
       <div class="about-grid">
         <div class="about-copy">
           <p>
-            I'm a developer at <strong>Wake Technical Community College</strong>, building
-            and maintaining enterprise web applications used across the college. My work spans
+            I'm a developer at a <strong>community college</strong>, building
+            and maintaining enterprise web applications used across the institution. My work spans
             full-stack .NET development, Blazor UI, SQL Server, and integrating with
-            Colleague and Azure AD.
+            an ERP system and enterprise identity provider.
           </p>
           <p>
             I care about clean architecture, accessible interfaces, and shipping features
@@ -80,13 +80,13 @@
     <section class="section section-alt" id="projects">
       <div class="section-header">
         <h2>Projects</h2>
-        <p>Internal tools I've helped build and maintain.</p>
+        <p>Enterprise applications I've helped build and maintain.</p>
       </div>
       <div class="project-grid">
         <article class="project-card">
           <div class="project-card-top">
             <span class="project-tag">Blazor · MudBlazor</span>
-            <h3>Course Management Tool (CMT)</h3>
+            <h3>Course Workflow Application</h3>
             <p>
               End-to-end course request and approval workflow for curriculum staff.
               Search courses, manage proposals, track pending approvals, and administer
@@ -108,24 +108,24 @@
             </div>
           </div>
           <div class="project-links">
-            <a href="work.html#cmt">UI showcase</a>
-            <span class="link-muted">Internal app</span>
+            <a href="work.html#course-workflow">UI showcase</a>
+            <span class="link-muted">Enterprise app</span>
           </div>
         </article>
 
         <article class="project-card">
           <div class="project-card-top">
             <span class="project-tag">Blazor · MudBlazor</span>
-            <h3>Withdrawal &amp; Reinstatement Tool (WRTool)</h3>
+            <h3>Student Records Workflow Application</h3>
             <p>
-              Multi-role MudBlazor application for student course withdrawals and reinstatements.
+              Multi-role application for course withdrawals and reinstatements.
               Role-based home dashboard, student course cards, registrar queues, and reporting.
             </p>
           </div>
           <div class="project-meta">
             <div>
               <strong>Problem</strong>
-              <p>Withdrawal requests required paper forms and manual handoffs between roles.</p>
+              <p>Requests required paper forms and manual handoffs between roles.</p>
             </div>
             <div>
               <strong>Approach</strong>
@@ -137,24 +137,24 @@
             </div>
           </div>
           <div class="project-links">
-            <a href="work.html#wrtool">UI showcase</a>
-            <span class="link-muted">Internal app</span>
+            <a href="work.html#records-workflow">UI showcase</a>
+            <span class="link-muted">Enterprise app</span>
           </div>
         </article>
 
         <article class="project-card">
           <div class="project-card-top">
-            <span class="project-tag">Blazor · PDF · CMS</span>
-            <h3>Program Planning Guides (CMS)</h3>
+            <span class="project-tag">Blazor · PDF</span>
+            <h3>Curriculum Planning Module</h3>
             <p>
-              Curriculum management module for building program planning guides (PPGs),
-              previewing PDF output, and exporting guides for academic programs.
+              Module for building academic program guides,
+              previewing PDF output, and exporting guides for degree programs.
             </p>
           </div>
           <div class="project-meta">
             <div>
               <strong>Problem</strong>
-              <p>PPGs were hard to preview before publish and export varied by guide type.</p>
+              <p>Program guides were hard to preview before publish and export varied by guide type.</p>
             </div>
             <div>
               <strong>Approach</strong>
@@ -166,8 +166,8 @@
             </div>
           </div>
           <div class="project-links">
-            <a href="work.html#cms">UI showcase</a>
-            <span class="link-muted">Part of Wtcc.Tools</span>
+            <a href="work.html#curriculum-planning">UI showcase</a>
+            <span class="link-muted">Platform module</span>
           </div>
         </article>
       </div>
@@ -202,10 +202,10 @@
         <div class="skill-group">
           <h3>Platform</h3>
           <ul>
-            <li>Azure AD / Entra ID</li>
-            <li>Git / Azure DevOps</li>
+            <li>Enterprise identity (SSO)</li>
+            <li>Git / CI pipelines</li>
             <li>Clean Architecture</li>
-            <li>Serilog</li>
+            <li>Structured logging</li>
             <li>PDF generation</li>
           </ul>
         </div>
@@ -222,10 +222,10 @@
           <time>Present</time>
           <div>
             <h3>Software Developer</h3>
-            <p class="timeline-org">Wake Technical Community College</p>
+            <p class="timeline-org">Community college — higher education</p>
             <p>
-              Develop and maintain internal web applications including CMT, WRTool,
-              and the Wtcc.Tools platform. Work across Core, Infrastructure, and UI layers
+              Develop and maintain internal web applications for curriculum, student records,
+              and academic planning. Work across Core, Infrastructure, and UI layers
               following clean architecture conventions.
             </p>
           </div>
@@ -261,7 +261,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; <span id="year"></span> Mariah Kuroda</p>
+      <p>&copy; <span id="year"></span> Portfolio</p>
     </div>
   </footer>
 
