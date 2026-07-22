@@ -170,27 +170,3 @@ pdfOverlay?.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closePreview();
 });
-
-/* Auto-load screenshots if present */
-const screenshotMap = {
-  'course-workflow-dashboard.png': 'course-workflow-dashboard.png',
-  'course-workflow-pipeline.png': 'course-workflow-pipeline.png',
-  'records-workflow-home.png': 'records-workflow-home.png',
-  'records-workflow-student.png': 'records-workflow-student.png',
-  'guide-builder.png': 'guide-builder.png',
-  'guide-pdf-preview.png': 'guide-pdf-preview.png',
-};
-
-document.querySelectorAll('.screenshot-placeholder').forEach((slot) => {
-  const code = slot.querySelector('code');
-  if (!code) return;
-  const filename = code.textContent.replace('assets/images/', '');
-  const img = new Image();
-  img.onload = () => {
-    const figure = slot.closest('.screenshot-slot');
-    if (!figure) return;
-    img.alt = slot.dataset.label || filename;
-    slot.replaceWith(img);
-  };
-  img.src = `assets/images/${filename}`;
-});
