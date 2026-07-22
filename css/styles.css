@@ -268,6 +268,22 @@ code {
   border-block: 1px solid var(--border);
 }
 
+#experience {
+  padding: 5.5rem 0 6rem;
+}
+
+.experience-inner {
+  padding-inline: 0.5rem;
+}
+
+.experience-inner .section-header {
+  margin-bottom: 3rem;
+}
+
+.experience-inner .timeline {
+  padding: 0.5rem 0 1rem;
+}
+
 .section-header {
   margin-bottom: 2.5rem;
 }
@@ -475,9 +491,13 @@ code {
 .timeline-item {
   display: grid;
   grid-template-columns: 100px 1fr;
-  gap: 2rem;
-  padding: 1.5rem 0;
+  gap: 2.5rem;
+  padding: 2.25rem 0;
   border-bottom: 1px solid var(--border);
+}
+
+.timeline-item > div {
+  padding-right: 0.5rem;
 }
 
 .timeline-item time {
@@ -500,14 +520,17 @@ code {
 .timeline-item p:last-child {
   color: var(--text-muted);
   font-size: 0.95rem;
-  margin: 0;
+  margin: 0.75rem 0 0;
+  line-height: 1.7;
+  max-width: 62ch;
 }
 
 .resume-note {
-  margin-top: 1.5rem;
+  margin-top: 2.75rem;
+  padding-top: 2rem;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
   flex-wrap: wrap;
 }
 
