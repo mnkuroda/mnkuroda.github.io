@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mariah Kuroda — software developer portfolio. Blazor, .NET, and enterprise web applications.">
+  <meta name="description" content="Mariah Kuroda — full-stack developer in Raleigh, NC. Nearly 10 years building Blazor, .NET, and web applications in higher education.">
   <title>Mariah Kuroda — Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +23,7 @@
         <li><a href="work.html">UI Work</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -31,11 +32,12 @@
   <main>
     <section class="hero container">
       <div class="hero-glow" aria-hidden="true"></div>
-      <p class="hero-eyebrow">Software Developer</p>
-      <h1>Building internal tools that<br>staff actually use.</h1>
+      <p class="hero-eyebrow">Full-Stack Developer · Raleigh, NC</p>
+      <h1>Software built with the<br>end user in mind.</h1>
       <p class="hero-lead">
-        I design and ship Blazor and .NET applications for higher education —
-        from course approval workflows to student records processing.
+        Nearly 10 years building web applications across higher education and enterprise —
+        from Blazor and .NET platforms to CMS and curriculum tools, with a background in
+        instructional design.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="work.html">View UI work</a>
@@ -51,34 +53,40 @@
       <div class="about-grid">
         <div class="about-copy">
           <p>
-            I'm a developer at a <strong>community college</strong>, building
-            and maintaining enterprise web applications used across the institution. My work spans
-            full-stack .NET development, Blazor UI, SQL Server, and integrating with
-            an ERP system and enterprise identity provider.
+            I'm a <strong>full-stack developer</strong> with nearly 10 years of experience building
+            web applications and digital tools across higher education and enterprise environments.
+            I work across the full development lifecycle — front-end design (HTML, CSS, JavaScript,
+            Bootstrap) to back-end and enterprise apps (C#, .NET, Blazor, PHP, MySQL) and CMS
+            platforms (WordPress, Joomla).
           </p>
           <p>
-            I care about clean architecture, accessible interfaces, and shipping features
-            that reduce manual work for registrars, faculty, and curriculum staff.
+            My background in <strong>instructional design and curriculum development</strong> shapes how
+            I build software: accessible, workflow-aware, and designed for the people who use it every day.
           </p>
         </div>
         <aside class="about-highlights">
+          <div class="highlight-card">
+            <span class="highlight-label">Location</span>
+            <span class="highlight-value">Raleigh, NC</span>
+          </div>
           <div class="highlight-card">
             <span class="highlight-label">Focus</span>
             <span class="highlight-value">Blazor Server &amp; .NET</span>
           </div>
           <div class="highlight-card">
-            <span class="highlight-label">Domain</span>
-            <span class="highlight-value">Higher Ed / ERP</span>
+            <span class="highlight-label">Experience</span>
+            <span class="highlight-value">~10 years</span>
           </div>
           <div class="highlight-card">
             <span class="highlight-label">Approach</span>
-            <span class="highlight-value">Core → Infra → UI</span>
+            <span class="highlight-value">Clean Architecture</span>
           </div>
         </aside>
       </div>
     </section>
 
     <section class="section section-alt" id="projects">
+      <div class="container">
       <div class="section-header">
         <h2>Projects</h2>
         <p>Enterprise applications I've helped build and maintain.</p>
@@ -89,23 +97,22 @@
             <span class="project-tag">Blazor · MudBlazor</span>
             <h3>Course Workflow Application</h3>
             <p>
-              End-to-end course request and approval workflow for curriculum staff.
-              Search courses, manage proposals, track pending approvals, and administer
-              workflow configuration.
+              Multi-step course approval workflows, designee/delegation logic, parent/child
+              workflow relationships, and return/send-back handling for curriculum reviewers.
             </p>
           </div>
           <div class="project-meta">
             <div>
-              <strong>Problem</strong>
-              <p>Course changes moved through email and spreadsheets with no single source of truth.</p>
+              <strong>Highlights</strong>
+              <p>Tabbed course editing, revision history, ADA-compliant edit mode, admin bulk ops, Excel/PDF export.</p>
             </div>
             <div>
-              <strong>Approach</strong>
-              <p>Blazor Server app with role-based routing, to-do queues, and admin workflow tooling.</p>
+              <strong>Stack</strong>
+              <p>Blazor Server, MudBlazor, Clean Architecture, Microsoft Entra ID.</p>
             </div>
             <div>
-              <strong>Would improve</strong>
-              <p>Richer audit history and bulk approval actions for high-volume terms.</p>
+              <strong>Impact</strong>
+              <p>Replaced email/spreadsheet handoffs with a single system of record for course changes.</p>
             </div>
           </div>
           <div class="project-links">
@@ -119,22 +126,22 @@
             <span class="project-tag">Blazor · MudBlazor</span>
             <h3>Student Records Workflow Application</h3>
             <p>
-              Multi-role application for course withdrawals and reinstatements.
-              Role-based home dashboard, student course cards, registrar queues, and reporting.
+              Multi-role application for course withdrawals and reinstatements with
+              persona-based dashboards, registrar queues, and operational reporting.
             </p>
           </div>
           <div class="project-meta">
             <div>
-              <strong>Problem</strong>
-              <p>Requests required paper forms and manual handoffs between roles.</p>
+              <strong>Highlights</strong>
+              <p>Role-gated workspaces, semester configuration, proxy testing, and report exports.</p>
             </div>
             <div>
-              <strong>Approach</strong>
-              <p>MudBlazor shell with persona dashboard, drawer nav, themed light/dark modes, and role-gated workspaces.</p>
+              <strong>Stack</strong>
+              <p>Blazor Server, MudBlazor, component library migration from legacy UI patterns.</p>
             </div>
             <div>
-              <strong>Would improve</strong>
-              <p>Expanded faculty action-item batching and richer report drill-down filters.</p>
+              <strong>Impact</strong>
+              <p>200+ commits across feature delivery, bug fixes, and pull requests in Azure DevOps.</p>
             </div>
           </div>
           <div class="project-links">
@@ -148,22 +155,22 @@
             <span class="project-tag">Blazor · PDF</span>
             <h3>Curriculum Planning Module</h3>
             <p>
-              Module for building academic program guides,
-              previewing PDF output, and exporting guides for degree programs.
+              Program wizard, program-of-study builder, and semester planning guides with
+              drag-and-drop course organization and in-app PDF preview.
             </p>
           </div>
           <div class="project-meta">
             <div>
-              <strong>Problem</strong>
-              <p>Program guides were hard to preview before publish and export varied by guide type.</p>
+              <strong>Highlights</strong>
+              <p>Course picker, academic area management, curriculum index, QuestPDF export.</p>
             </div>
             <div>
-              <strong>Approach</strong>
-              <p>Full-viewport PDF preview dialog and live-model export across all guide types.</p>
+              <strong>Stack</strong>
+              <p>Blazor Server, QuestPDF, full-viewport PDF preview dialog.</p>
             </div>
             <div>
-              <strong>Would improve</strong>
-              <p>Side-by-side diff when comparing guide versions across academic years.</p>
+              <strong>Impact</strong>
+              <p>Unified preview and export across all guide types before publish.</p>
             </div>
           </div>
           <div class="project-links">
@@ -172,6 +179,7 @@
           </div>
         </article>
       </div>
+      </div>
     </section>
 
     <section class="section container" id="skills">
@@ -179,35 +187,40 @@
         <h2>Skills &amp; Stack</h2>
         <p>Technologies I use day to day.</p>
       </div>
-      <div class="skills-grid">
+      <div class="skills-grid skills-grid-4">
         <div class="skill-group">
-          <h3>Backend</h3>
+          <h3>Languages &amp; Frameworks</h3>
           <ul>
-            <li>C# / .NET 8–10</li>
-            <li>ASP.NET Core</li>
-            <li>Entity Framework Core</li>
-            <li>SQL Server</li>
-            <li>REST APIs</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Frontend</h3>
-          <ul>
-            <li>Blazor Server</li>
+            <li>C#, .NET, Blazor Server</li>
+            <li>PHP, JavaScript</li>
+            <li>HTML5, CSS, Bootstrap</li>
             <li>MudBlazor</li>
-            <li>HTML / CSS / JavaScript</li>
-            <li>Bootstrap</li>
-            <li>Responsive UI patterns</li>
           </ul>
         </div>
         <div class="skill-group">
-          <h3>Platform</h3>
+          <h3>Architecture &amp; Auth</h3>
           <ul>
-            <li>Enterprise identity (SSO)</li>
-            <li>Git / CI pipelines</li>
             <li>Clean Architecture</li>
-            <li>Structured logging</li>
-            <li>PDF generation</li>
+            <li>Microsoft Identity / Entra ID</li>
+            <li>QuestPDF</li>
+            <li>Entity Framework Core</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>CMS &amp; Databases</h3>
+          <ul>
+            <li>WordPress, Joomla</li>
+            <li>MySQL, SQL Server</li>
+            <li>phpMyAdmin</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools &amp; Design</h3>
+          <ul>
+            <li>Git, Azure DevOps</li>
+            <li>Visual Studio</li>
+            <li>Adobe XD, Creative Suite</li>
+            <li>Instructional design</li>
           </ul>
         </div>
       </div>
@@ -221,23 +234,105 @@
       </div>
       <div class="timeline">
         <article class="timeline-item">
-          <time>Present</time>
+          <time>Oct 2019 –<br>Present</time>
+          <div>
+            <h3>Application Developer II</h3>
+            <p class="timeline-org">Wake Technical Community College · Raleigh, NC</p>
+            <p class="timeline-summary">
+              Full-stack .NET developer on an internal multi-application platform supporting curriculum
+              management, course approvals, workforce position planning, and audit workflows.
+            </p>
+            <ul class="timeline-bullets">
+              <li>Designed course lifecycle features: multi-step approvals, designee/delegation, parent/child workflows, and return/send-back handling.</li>
+              <li>Built tabbed course-editing with validation, revision history, obsolete/master status, and ADA-compliant edit mode.</li>
+              <li>Delivered admin tools for user/group management, workflow holders, bulk operations, maintenance mode, and Excel/PDF export.</li>
+              <li>Developed program wizard, program-of-study builder, and semester planning guides with drag-and-drop and QuestPDF preview.</li>
+              <li>Migrated legacy UI to MudBlazor; 200+ commits across features, fixes, and PRs in Azure DevOps.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <time>Nov 2018 –<br>Oct 2019</time>
+          <div>
+            <h3>Applications Developer</h3>
+            <p class="timeline-org">Wake Technical Community College · Raleigh, NC</p>
+            <ul class="timeline-bullets">
+              <li>Administered and developed custom Joomla components (PHP) and maintained WordPress instances.</li>
+              <li>Worked across PHP, MySQL, and phpMyAdmin to extend web tools for students and staff.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <time>Jan 2017 –<br>Nov 2018</time>
+          <div>
+            <h3>Web Developer</h3>
+            <p class="timeline-org">University of North Carolina at Chapel Hill · Chapel Hill, NC</p>
+            <ul class="timeline-bullets">
+              <li>Developed and maintained university websites using Joomla and custom PHP/MySQL solutions.</li>
+              <li>Partnered with campus stakeholders on site updates, content structures, and front-end improvements.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <time>Oct – Dec<br>2016</time>
           <div>
             <h3>Software Developer</h3>
-            <p class="timeline-org">Community college — higher education</p>
-            <p>
-              Develop and maintain internal web applications for curriculum, student records,
-              and academic planning. Work across Core, Infrastructure, and UI layers
-              following clean architecture conventions.
-            </p>
+            <p class="timeline-org">AT&amp;T · Durham, NC</p>
+            <p class="timeline-summary">Automation testing for customer service software using JavaScript.</p>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <time>Jan – Nov<br>2016</time>
+          <div>
+            <h3>Consultant</h3>
+            <p class="timeline-org">Oak Grove Technologies</p>
+            <p class="timeline-summary">Web support and online course development for military training through Blackboard.</p>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <time>Dec 2015 –<br>Nov 2016</time>
+          <div>
+            <h3>Curriculum Designer</h3>
+            <p class="timeline-org">Fayetteville Technical Community College · Fayetteville, NC</p>
+            <ul class="timeline-bullets">
+              <li>Designed and built online/blended course content with Articulate Storyline 2.</li>
+              <li>Developed learning objectives, revised content for outcomes, and created supporting media.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <time>May 2015 –<br>Oct 2016</time>
+          <div>
+            <h3>Web Development Lead, Marketing &amp; PR</h3>
+            <p class="timeline-org">Fayetteville Technical Community College · Fayetteville, NC</p>
+            <ul class="timeline-bullets">
+              <li>Technical lead for an accreditation website using HTML, CSS, and Bootstrap.</li>
+              <li>Led full college website redesign and migration to WordPress.</li>
+            </ul>
           </div>
         </article>
       </div>
-      <p class="resume-note">
-        <a href="assets/resume.pdf" class="btn btn-ghost btn-sm">Download resume (PDF)</a>
-        <span class="link-muted">Add your resume to <code>assets/resume.pdf</code></span>
-      </p>
       </div>
+    </section>
+
+    <section class="section container" id="education">
+      <div class="section-header">
+        <h2>Education</h2>
+        <p>Academic background.</p>
+      </div>
+      <article class="education-card">
+        <div>
+          <h3>Associate's Degree, Computer Programming / Web Technologies</h3>
+          <p class="timeline-org">Fayetteville Technical Community College · GPA 3.0</p>
+        </div>
+        <time>2013 – 2016</time>
+      </article>
     </section>
 
     <section class="section container" id="contact">
@@ -245,10 +340,14 @@
         <h2>Contact</h2>
         <p>Let's connect.</p>
       </div>
-      <div class="contact-links">
+      <div class="contact-links contact-links-4">
         <a class="contact-card" href="mailto:mariahkuroda@gmail.com">
           <span class="contact-label">Email</span>
           <span>mariahkuroda@gmail.com</span>
+        </a>
+        <a class="contact-card" href="tel:+19196334577">
+          <span class="contact-label">Phone</span>
+          <span>919-633-4577</span>
         </a>
         <a class="contact-card" href="https://github.com/mnkuroda" target="_blank" rel="noopener noreferrer">
           <span class="contact-label">GitHub</span>
@@ -259,6 +358,7 @@
           <span>linkedin.com/in/mnkuroda</span>
         </a>
       </div>
+      <p class="contact-location">Raleigh, NC</p>
     </section>
   </main>
 
