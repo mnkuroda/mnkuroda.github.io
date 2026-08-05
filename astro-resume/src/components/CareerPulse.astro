@@ -1,0 +1,141 @@
+---
+const roles = [
+  {
+    period: "2019 – Now",
+    title: "Application Developer II",
+    org: "Higher ed · full-stack .NET",
+    active: true,
+  },
+  {
+    period: "2018 – 2019",
+    title: "Applications Developer",
+    org: "PHP, Joomla, WordPress",
+    active: false,
+  },
+  {
+    period: "2017 – 2018",
+    title: "Web Developer",
+    org: "University web platforms",
+    active: false,
+  },
+];
+---
+
+<div class="career-pulse">
+  <p class="career-pulse__eyebrow">Career pulse</p>
+  <ol class="career-pulse__track">
+    {
+      roles.map((role) => (
+        <li class={`career-pulse__item${role.active ? " is-active" : ""}`}>
+          <span class="career-pulse__dot" aria-hidden="true"></span>
+          <div class="career-pulse__body">
+            <time>{role.period}</time>
+            <h3>{role.title}</h3>
+            <p>{role.org}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .career-pulse {
+    padding: 1.5rem;
+    border-radius: 18px;
+    border: 1px solid rgba(245, 220, 232, 0.9);
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .career-pulse__eyebrow {
+    margin: 0 0 1.1rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a84d72;
+  }
+
+  .career-pulse__track {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 0.35rem;
+    position: relative;
+  }
+
+  .career-pulse__track::before {
+    content: "";
+    position: absolute;
+    left: 0.55rem;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 2px;
+    background: linear-gradient(180deg, #f9a8d4, #c9a0e8 60%, rgba(201, 160, 232, 0.2));
+    border-radius: 2px;
+  }
+
+  .career-pulse__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.85rem;
+    padding-bottom: 1.1rem;
+  }
+
+  .career-pulse__item:last-child {
+    padding-bottom: 0;
+  }
+
+  .career-pulse__dot {
+    width: 12px;
+    height: 12px;
+    margin-top: 0.35rem;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #e879a8;
+    box-shadow: 0 0 0 3px rgba(232, 121, 168, 0.15);
+    z-index: 1;
+  }
+
+  .career-pulse__item.is-active .career-pulse__dot {
+    background: linear-gradient(135deg, #f9a8d4, #e879a8);
+    border-color: transparent;
+    box-shadow: 0 0 0 4px rgba(232, 121, 168, 0.22);
+    animation: pulse-dot 2.2s ease-in-out infinite;
+  }
+
+  .career-pulse__body time {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #9a7a8a;
+    margin-bottom: 0.15rem;
+  }
+
+  .career-pulse__body h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #3a2a32;
+  }
+
+  .career-pulse__body p {
+    margin: 0.2rem 0 0;
+    font-size: 0.84rem;
+    color: #9a7a8a;
+  }
+
+  .career-pulse__item.is-active .career-pulse__body h3 {
+    color: #d45f92;
+  }
+
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      box-shadow: 0 0 0 4px rgba(232, 121, 168, 0.22);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgba(232, 121, 168, 0.08);
+    }
+  }
+</style>

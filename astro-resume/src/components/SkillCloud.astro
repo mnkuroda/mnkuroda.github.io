@@ -1,0 +1,109 @@
+---
+const skills = [
+  { name: "Blazor", size: "lg" },
+  { name: ".NET", size: "md" },
+  { name: "C#", size: "md" },
+  { name: "MudBlazor", size: "sm" },
+  { name: "Clean Architecture", size: "lg" },
+  { name: "JavaScript", size: "sm" },
+  { name: "PHP", size: "sm" },
+  { name: "MySQL", size: "md" },
+  { name: "WordPress", size: "sm" },
+  { name: "Astro", size: "md" },
+  { name: "Azure DevOps", size: "md" },
+  { name: "QuestPDF", size: "sm" },
+];
+---
+
+<div class="skill-cloud">
+  <p class="skill-cloud__eyebrow">Stack</p>
+  <div class="skill-cloud__chips">
+    {
+      skills.map((skill, index) => (
+        <span
+          class={`skill-chip skill-chip--${skill.size}`}
+          style={`--delay: ${index * 55}ms`}
+        >
+          {skill.name}
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .skill-cloud {
+    padding: 1.5rem;
+    border-radius: 18px;
+    border: 1px solid rgba(245, 220, 232, 0.9);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 240, 248, 0.55) 100%
+    );
+  }
+
+  .skill-cloud__eyebrow {
+    margin: 0 0 1rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a84d72;
+  }
+
+  .skill-cloud__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+  }
+
+  .skill-chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    font-weight: 600;
+    color: #a84d72;
+    background: rgba(232, 121, 168, 0.12);
+    border: 1px solid rgba(232, 121, 168, 0.2);
+    animation: chip-in 0.55s ease backwards;
+    animation-delay: var(--delay);
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .skill-chip--sm {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .skill-chip--md {
+    font-size: 0.86rem;
+    padding: 0.38rem 0.85rem;
+  }
+
+  .skill-chip--lg {
+    font-size: 0.95rem;
+    padding: 0.45rem 1rem;
+    background: linear-gradient(135deg, rgba(249, 168, 212, 0.25), rgba(201, 160, 232, 0.2));
+  }
+
+  .skill-chip:hover {
+    transform: translateY(-3px) scale(1.04);
+    background: rgba(232, 121, 168, 0.2);
+    box-shadow: 0 8px 20px rgba(232, 121, 168, 0.18);
+  }
+
+  @keyframes chip-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+</style>

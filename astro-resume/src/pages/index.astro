@@ -1,0 +1,32 @@
+---
+import ShowcaseLayout from "../layouts/ShowcaseLayout.astro";
+import StatGlow from "../components/StatGlow.astro";
+import SkillCloud from "../components/SkillCloud.astro";
+import CareerPulse from "../components/CareerPulse.astro";
+---
+
+<ShowcaseLayout>
+  <div class="showcase-intro">
+    <h1>Hard-coded Astro components</h1>
+    <p>Three small UI pieces — stats, skills, and career timeline — built as reusable Astro components.</p>
+  </div>
+
+  <section class="component-section" aria-labelledby="stats-heading">
+    <h2 id="stats-heading">StatGlow</h2>
+    <div class="stat-row">
+      <StatGlow value="~10 yrs" label="Building web apps" accent="pink" />
+      <StatGlow value="200+" label="Commits & PRs" accent="lavender" />
+      <StatGlow value="3" label="Enterprise platforms" accent="rose" />
+    </div>
+  </section>
+
+  <section class="component-section" aria-labelledby="skills-heading">
+    <h2 id="skills-heading">SkillCloud</h2>
+    <SkillCloud />
+  </section>
+
+  <section class="component-section" aria-labelledby="career-heading">
+    <h2 id="career-heading">CareerPulse</h2>
+    <CareerPulse />
+  </section>
+</ShowcaseLayout>

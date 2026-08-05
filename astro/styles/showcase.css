@@ -1,0 +1,104 @@
+:root {
+  --text: #3a2a32;
+  --text-muted: #9a7a8a;
+  --font: "Outfit", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: linear-gradient(160deg, #fff0f6 0%, #fdf4ff 45%, #fff8fb 100%);
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 45% at 5% 0%, rgba(249, 168, 212, 0.22), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 100% 15%, rgba(201, 160, 232, 0.18), transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+a {
+  color: #d45f92;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #b84a7a;
+}
+
+.showcase-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem clamp(1rem, 4vw, 2.5rem);
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+.back-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.showcase-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #a84d72;
+  background: rgba(232, 121, 168, 0.14);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+
+.showcase-main {
+  width: min(100% - 2rem, 1040px);
+  margin: 0 auto 3rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.showcase-intro h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.65rem, 4vw, 2.2rem);
+  line-height: 1.15;
+}
+
+.showcase-intro p {
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 52ch;
+}
+
+.component-section h2 {
+  margin: 0 0 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a84d72;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 760px) {
+  .stat-row {
+    grid-template-columns: 1fr;
+  }
+}
